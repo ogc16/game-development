@@ -1,0 +1,479 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameDev Launchpad — Learn Unity Game Development in 15 Lessons</title>
+  <meta name="description" content="A focused, beginner-friendly 15-lesson LMS that teaches Unity 6 and C# while you build your first playable top-down car game.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="favicon.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 8L3 12L7 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M17 8L21 12L17 16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 4L10 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">GameDev</span>
+            <span class="brand-name-accent">Launchpad</span>
+          </div>
+        </div>
+        <button class="sidebar-collapse-btn" id="sidebarCollapseBtn" type="button" aria-label="Collapse sidebar" aria-expanded="true" aria-controls="sidebar" title="Collapse sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <p class="sidebar-tagline" id="sidebarTagline">A beginner-friendly 15-lesson Unity 6 path from zero to a playable game.</p>
+
+      <div class="course-switcher" aria-label="Choose course">
+        <p class="course-switcher-label">Course</p>
+        <div class="course-switcher-buttons">
+          <button class="course-switch-btn active" type="button" data-course="unity" id="courseBtnUnity">Unity</button>
+          <button class="course-switch-btn" type="button" data-course="godot" id="courseBtnGodot">Godot</button>
+        </div>
+      </div>
+
+
+
+      <nav class="nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="dashboard" title="Dashboard">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H15V15H9V21H4C3.44772 21 3 20.5523 3 20V10.5Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="nav-label">Dashboard</span>
+        </button>
+        <button class="nav-item" data-view="curriculum" title="Curriculum">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 6H20M4 12H20M4 18H12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-label">Curriculum</span>
+        </button>
+        <button class="nav-item" data-view="resources" title="Resources">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3V15M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 19H19" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </span>
+          <span class="nav-label">Resources</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-lessons" id="sidebarLessons">
+        <button class="sidebar-lessons-toggle" id="sidebarLessonsToggle" type="button" aria-expanded="true" aria-controls="sidebarLessonList" title="Toggle lessons list">
+          <span class="sidebar-lessons-toggle-left">
+            <span class="sidebar-lessons-title">Lessons</span>
+            <span class="sidebar-lessons-sub">Click a lesson to open it</span>
+          </span>
+          <svg class="sidebar-lessons-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="lesson-list sidebar-lesson-list" id="lessonList" aria-label="Lesson list">
+          <!-- Rendered by JS -->
+        </ul>
+      </div>
+
+      <div class="sidebar-progress">
+        <div class="sidebar-progress-header">
+          <span class="sidebar-progress-label">Overall progress</span>
+          <span class="sidebar-progress-value" id="sidebarProgressValue">0%</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Overall course progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="sidebarProgressBar">
+          <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+        </div>
+        <p class="sidebar-progress-note" id="sidebarProgressNote">0 of 15 lessons complete</p>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="goal-card">
+          <p class="goal-card-label">Your goal</p>
+          <p class="goal-card-text" id="goalText">Build and ship a playable Unity car game in 15 lessons.</p>
+        </div>
+        <button class="btn-reset" id="resetProgressBtn" type="button" title="Clear your saved progress">Reset progress</button>
+      </div>
+    </aside>
+
+    <!-- Mobile header -->
+    <header class="mobile-header">
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="mobile-brand">
+        <span class="brand-name">GameDev</span> <span class="brand-name-accent">Launchpad</span>
+      </div>
+      <button class="mobile-theme-btn" id="mobileThemeToggleBtn" type="button" aria-pressed="false" title="Switch to dark mode">🌙</button>
+      <div class="mobile-progress-pill" id="mobileProgressPill">0%</div>
+    </header>
+    <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+
+    <!-- Main content -->
+    <main class="main" id="mainContent">
+      <div class="main-topbar">
+        <div class="main-topbar-spacer"></div>
+        <div class="theme-row theme-row-top">
+          <span class="theme-row-label">Dark mode</span>
+          <button class="theme-switch" id="themeToggleBtn" type="button" role="switch" aria-checked="false" aria-label="Dark mode" title="Toggle dark mode">
+            <span class="theme-switch-thumb"></span>
+          </button>
+        </div>
+      </div>
+      <!-- Dashboard view -->
+      <section class="view" id="view-dashboard">
+        <div class="page-header">
+          <p class="eyebrow" id="heroEyebrow">Welcome to your learning hub</p>
+          <h1 class="page-title" id="heroTitle">Build your first Unity game <span class="title-highlight">in 15 lessons</span></h1>
+          <p class="page-lead" id="heroLead">A practical, beginner-friendly path through Unity 6 and C#. Work at your own pace, build a small "Mini Car City" game, and finish with a playable build you can share. About 1–1.5 hours per lesson.</p>
+        </div>
+
+        <div class="level-strip" id="levelStrip">
+          <div class="level-strip-main">
+            <span class="level-chip">Beginner friendly</span>
+            <div>
+              <p class="level-strip-title">Starting knowledge level</p>
+              <p class="level-strip-text" id="levelStripText">No game-engine experience required. You should be comfortable with files, folders, dragging and dropping, and editing text. We explain every line of C# as we go — if you have seen a variable or an <code>if</code> statement before, you are ahead.</p>
+            </div>
+          </div>
+          <div class="level-strip-meta" id="levelStripMeta">
+            <p><strong>You will learn:</strong> Unity Editor, C# scripts, GameObjects and components, Rigidbody2D physics, Input System, cameras, UI, audio, and mobile export.</p>
+            <p><strong>You do not need:</strong> drawing skills, advanced maths, or prior Unity/C# experience.</p>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-green" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12L11 14L15 10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <div>
+              <p class="stat-value" id="statCompleted">0 / 15</p>
+              <p class="stat-label">Lessons completed</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-amber" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.8"/></svg>
+            </div>
+            <div>
+              <p class="stat-value" id="statTime">~18 hrs</p>
+              <p class="stat-label">Estimated time left</p>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-icon-slate" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M13 3L4 14H12L11 21L20 10H12L13 3Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <p class="stat-value" id="statLevel">Beginner</p>
+              <p class="stat-label">Assumed knowledge level</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="panel panel-next">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Up next</p>
+                <h2 class="panel-title" id="nextLessonTitle">Lesson 1: Unity Setup &amp; the Editor</h2>
+              </div>
+              <span class="badge badge-green" id="nextLessonBadge">Start here</span>
+            </div>
+            <p class="panel-description" id="nextLessonDesc">Install Unity, create your first 2D project, and write a tiny script that logs a message when you press Play.</p>
+            <div class="next-lesson-meta" id="nextLessonMeta">
+              <span class="meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><path d="M12 7V12L15 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span id="nextLessonTime">1 hr</span>
+              </span>
+              <span class="meta-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7H20M7 12H17M10 17H14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span id="nextLessonSteps">9 steps</span>
+              </span>
+            </div>
+            <button class="btn-primary" id="continueLearningBtn" type="button">
+              <span id="continueLearningLabel">Start learning</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+
+          <div class="panel panel-roadmap">
+            <div class="panel-header panel-header-compact">
+              <div>
+                <p class="panel-eyebrow">The 15-lesson roadmap</p>
+                <h2 class="panel-title panel-title-sm">Your path to a playable Unity game</h2>
+              </div>
+            </div>
+            <ul class="roadmap-list" id="roadmapList" aria-label="15 lesson roadmap">
+              <!-- Rendered by JS -->
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel panel-project">
+          <div class="project-banner">
+            <div class="project-banner-copy">
+              <p class="panel-eyebrow">Capstone project</p>
+              <h2 class="panel-title">Mini Car City</h2>
+              <p class="panel-description">By the end of this course, you'll build a small top-down driving game in Unity: steer a car with real Rigidbody2D physics, explore a tiny city map, follow checkpoints, and trigger a simple wanted system. It's the perfect foundation for bigger ideas later.</p>
+              <div class="project-tags" id="projectTags">
+                <span class="tag">Unity 6 + C#</span>
+                <span class="tag">2D top-down</span>
+                <span class="tag">Car physics</span>
+                <span class="tag">Small city map</span>
+                <span class="tag">Mobile-ready</span>
+              </div>
+            </div>
+            <div class="project-banner-visual" aria-hidden="true">
+              <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" class="city-illustration">
+                <defs>
+                  <pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                    <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#D7E3D8" stroke-width="1"/>
+                  </pattern>
+                </defs>
+                <rect x="0" y="0" width="360" height="220" rx="16" fill="#EEF5EF"/>
+                <rect x="0" y="0" width="360" height="220" rx="16" fill="url(#grid)" opacity="0.6"/>
+                <!-- Roads -->
+                <rect x="0" y="90" width="360" height="44" fill="#5F6F65"/>
+                <rect x="158" y="0" width="44" height="220" fill="#5F6F65"/>
+                <!-- Road markings -->
+                <rect x="10" y="110" width="28" height="4" rx="2" fill="#F2E7A1"/>
+                <rect x="60" y="110" width="28" height="4" rx="2" fill="#F2E7A1"/>
+                <rect x="110" y="110" width="28" height="4" rx="2" fill="#F2E7A1"/>
+                <rect x="222" y="110" width="28" height="4" rx="2" fill="#F2E7A1"/>
+                <rect x="272" y="110" width="28" height="4" rx="2" fill="#F2E7A1"/>
+                <rect x="322" y="110" width="28" height="4" rx="2" fill="#F2E7A1"/>
+                <rect x="178" y="10" width="4" height="24" rx="2" fill="#F2E7A1"/>
+                <rect x="178" y="50" width="4" height="24" rx="2" fill="#F2E7A1"/>
+                <rect x="178" y="146" width="4" height="24" rx="2" fill="#F2E7A1"/>
+                <rect x="178" y="186" width="4" height="24" rx="2" fill="#F2E7A1"/>
+                <!-- Buildings -->
+                <g>
+                  <rect x="20" y="20" width="52" height="52" rx="6" fill="#FDFBF7" stroke="#C9D7CA" stroke-width="1.5"/>
+                  <rect x="28" y="30" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="44" y="30" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="28" y="48" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="44" y="48" width="10" height="14" rx="2" fill="#B9D2BF"/>
+                  <rect x="90" y="28" width="48" height="44" rx="6" fill="#FDFBF7" stroke="#C9D7CA" stroke-width="1.5"/>
+                  <rect x="98" y="36" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="112" y="36" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="126" y="36" width="6" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="98" y="50" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="112" y="50" width="20" height="14" rx="2" fill="#B9D2BF"/>
+                  <rect x="222" y="18" width="56" height="54" rx="6" fill="#FDFBF7" stroke="#C9D7CA" stroke-width="1.5"/>
+                  <rect x="230" y="28" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="246" y="28" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="262" y="28" width="8" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="230" y="46" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="246" y="46" width="24" height="16" rx="2" fill="#B9D2BF"/>
+                  <rect x="296" y="34" width="44" height="38" rx="6" fill="#FDFBF7" stroke="#C9D7CA" stroke-width="1.5"/>
+                  <rect x="304" y="42" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="318" y="42" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="304" y="56" width="22" height="10" rx="2" fill="#B9D2BF"/>
+                  <rect x="20" y="152" width="54" height="48" rx="6" fill="#FDFBF7" stroke="#C9D7CA" stroke-width="1.5"/>
+                  <rect x="28" y="162" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="44" y="162" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="28" y="178" width="26" height="14" rx="2" fill="#B9D2BF"/>
+                  <rect x="92" y="152" width="46" height="48" rx="6" fill="#FDFBF7" stroke="#C9D7CA" stroke-width="1.5"/>
+                  <rect x="100" y="160" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="114" y="160" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="100" y="176" width="22" height="16" rx="2" fill="#B9D2BF"/>
+                  <rect x="222" y="152" width="60" height="48" rx="6" fill="#FDFBF7" stroke="#C9D7CA" stroke-width="1.5"/>
+                  <rect x="232" y="162" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="248" y="162" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="264" y="162" width="10" height="10" rx="2" fill="#DCEADF"/>
+                  <rect x="232" y="178" width="20" height="14" rx="2" fill="#B9D2BF"/>
+                  <rect x="300" y="150" width="40" height="50" rx="6" fill="#FDFBF7" stroke="#C9D7CA" stroke-width="1.5"/>
+                  <rect x="308" y="160" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="322" y="160" width="8" height="8" rx="2" fill="#DCEADF"/>
+                  <rect x="308" y="176" width="22" height="16" rx="2" fill="#B9D2BF"/>
+                </g>
+                <!-- Trees -->
+                <circle cx="148" cy="34" r="10" fill="#8FB79A"/>
+                <circle cx="148" cy="62" r="8" fill="#A3C7AB"/>
+                <circle cx="292" cy="82" r="8" fill="#8FB79A"/>
+                <circle cx="148" cy="160" r="9" fill="#A3C7AB"/>
+                <circle cx="148" cy="196" r="8" fill="#8FB79A"/>
+                <circle cx="292" cy="142" r="8" fill="#A3C7AB"/>
+                <!-- Car -->
+                <g transform="translate(245, 100) rotate(0)">
+                  <rect x="0" y="0" width="46" height="24" rx="6" fill="#2F7D5B"/>
+                  <rect x="8" y="4" width="16" height="16" rx="3" fill="#D9EFE5" opacity="0.9"/>
+                  <rect x="30" y="4" width="8" height="16" rx="2" fill="#1F5E45"/>
+                  <rect x="5" y="-2" width="10" height="4" rx="1.5" fill="#3A3A3A"/>
+                  <rect x="31" y="-2" width="10" height="4" rx="1.5" fill="#3A3A3A"/>
+                  <rect x="5" y="22" width="10" height="4" rx="1.5" fill="#3A3A3A"/>
+                  <rect x="31" y="22" width="10" height="4" rx="1.5" fill="#3A3A3A"/>
+                  <rect x="42" y="5" width="3" height="5" rx="1" fill="#F6E7A6"/>
+                  <rect x="42" y="14" width="3" height="5" rx="1" fill="#F6E7A6"/>
+                </g>
+                <!-- Destination pin -->
+                <g transform="translate(60, 165)">
+                  <path d="M12 0C6.477 0 2 4.477 2 10C2 17.5 12 28 12 28C12 28 22 17.5 22 10C22 4.477 17.523 0 12 0Z" fill="#E07A5F"/>
+                  <circle cx="12" cy="10" r="4.5" fill="#FFF7F3"/>
+                </g>
+                <!-- Path hint -->
+                <path d="M84 178 C 120 178, 120 112, 165 112 S 220 112, 245 112" fill="none" stroke="#E07A5F" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- Curriculum view -->
+      <section class="view hidden" id="view-curriculum">
+        <div class="page-header page-header-row">
+          <div>
+            <p class="eyebrow">The curriculum</p>
+            <h1 class="page-title">15 lessons to <span class="title-highlight">your first game</span></h1>
+            <p class="page-lead">Work through one lesson per day at a beginner pace. Each lesson explains Unity concepts, shows the C# you will write, gives a hands-on task with a "done" checklist, and ends with a quick knowledge check.</p>
+          </div>
+          <div class="page-header-aside">
+            <div class="mini-progress">
+              <span class="mini-progress-label">Progress</span>
+              <span class="mini-progress-value" id="curriculumProgressValue">0/15</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="curriculum-layout" id="curriculumLayout">
+          <article class="lesson-detail" id="lessonDetail" aria-live="polite">
+            <!-- Rendered by JS -->
+          </article>
+        </div>
+      </section>
+
+      <!-- Resources view -->
+      <section class="view hidden" id="view-resources">
+        <div class="page-header">
+          <p class="eyebrow">Tools & references</p>
+          <h1 class="page-title">Everything you need, <span class="title-highlight">in one place</span></h1>
+          <p class="page-lead">Curated, free resources to support your 15-lesson Unity build. You don't need to read everything — use these when you get stuck or want to go deeper.</p>
+        </div>
+
+        <div class="resource-section">
+          <div class="resource-section-header">
+            <h2 class="resource-section-title">Recommended tools</h2>
+            <p class="resource-section-sub">Free tools used in this course.</p>
+          </div>
+          <div class="resource-grid" id="resourceTools">
+            <a class="resource-card" href="https://unity.com/download" target="_blank" rel="noopener noreferrer">
+              <div class="resource-card-top">
+                <div class="resource-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 4L20 9V16L12 21L4 16V9L12 4Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 9L16 11.5V15L12 17.5L8 15V11.5L12 9Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="resource-badge">Engine</span>
+              </div>
+              <h3 class="resource-card-title">Unity 6 LTS</h3>
+              <p class="resource-card-desc">The engine used in this course. Install it through Unity Hub with the 2D Core template. Free personal licence available.</p>
+              <span class="resource-link-label">unity.com/download <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-2px"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </a>
+            <a class="resource-card" href="https://www.kenney.nl/assets" target="_blank" rel="noopener noreferrer">
+              <div class="resource-card-top">
+                <div class="resource-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="5" width="8" height="8" rx="2" stroke="currentColor" stroke-width="1.6"/><rect x="3" y="15" width="8" height="4" rx="1.5" stroke="currentColor" stroke-width="1.6"/><rect x="13" y="15" width="8" height="4" rx="1.5" stroke="currentColor" stroke-width="1.6"/></svg>
+                </div>
+                <span class="resource-badge">Art</span>
+              </div>
+              <h3 class="resource-card-title">Kenney Assets</h3>
+              <p class="resource-card-desc">High-quality free game assets (sprites, tiles, UI, audio). Great for prototyping without needing to draw.</p>
+              <span class="resource-link-label">kenney.nl <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-2px"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </a>
+            <a class="resource-card" href="https://learn.unity.com/" target="_blank" rel="noopener noreferrer">
+              <div class="resource-card-top">
+                <div class="resource-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 3L13.8 8.2L19 10L13.8 11.8L12 17L10.2 11.8L5 10L10.2 8.2L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M18.5 14L19.35 16.15L21.5 17L19.35 17.85L18.5 20L17.65 17.85L15.5 17L17.65 16.15L18.5 14Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="resource-badge">Course</span>
+              </div>
+              <h3 class="resource-card-title">Unity Learn</h3>
+              <p class="resource-card-desc">Free official tutorials. Use "Unity Essentials" if the Editor feels unfamiliar, and "Create with Code" when you want more C# practice.</p>
+              <span class="resource-link-label">learn.unity.com <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-2px"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="resource-section">
+          <div class="resource-section-header">
+            <h2 class="resource-section-title">Learning references</h2>
+            <p class="resource-section-sub">Official docs and tutorials worth bookmarking.</p>
+          </div>
+          <div class="resource-list" id="resourceLinks">
+            <a class="resource-list-item" href="https://docs.unity3d.com/Manual/index.html" target="_blank" rel="noopener noreferrer">
+              <div class="resource-list-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 4H17C18.1046 4 19 4.89543 19 6V20H7C5.89543 20 5 19.1046 5 18V6C5 4.89543 5.89543 4 7 4Z" stroke="currentColor" stroke-width="1.6"/><path d="M9 8H15M9 12H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+              <div class="resource-list-body">
+                <p class="resource-list-title">Unity Manual</p>
+                <p class="resource-list-desc">Official explanations of scenes, GameObjects, components, physics, and the Editor.</p>
+              </div>
+              <span class="resource-list-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </a>
+            <a class="resource-list-item" href="https://docs.unity3d.com/ScriptReference/index.html" target="_blank" rel="noopener noreferrer">
+              <div class="resource-list-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M8 7L4 12L8 17M16 7L20 12L16 17M14 4L10 20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="resource-list-body">
+                <p class="resource-list-title">Unity Scripting API</p>
+                <p class="resource-list-desc">Look up any C# class or method — for example Rigidbody2D, Time.deltaTime, or Input.</p>
+              </div>
+              <span class="resource-list-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </a>
+            <a class="resource-list-item" href="https://docs.unity3d.com/Packages/com.unity.inputsystem@latest" target="_blank" rel="noopener noreferrer">
+              <div class="resource-list-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><rect x="3" y="7" width="18" height="10" rx="3" stroke="currentColor" stroke-width="1.6"/><path d="M7 11H9M11 11H13M15 11H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+              </div>
+              <div class="resource-list-body">
+                <p class="resource-list-title">Unity Input System</p>
+                <p class="resource-list-desc">Reference for reading keyboard, mouse, gamepad, and touch input in one place.</p>
+              </div>
+              <span class="resource-list-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </a>
+            <a class="resource-list-item" href="https://www.gamedeveloper.com/design" target="_blank" rel="noopener noreferrer">
+              <div class="resource-list-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3V6M12 18V21M4.22 4.22L6.34 6.34M17.66 17.66L19.78 19.78M3 12H6M18 12H21M4.22 19.78L6.34 17.66M17.66 6.34L19.78 4.22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke="currentColor" stroke-width="1.6"/></svg>
+              </div>
+              <div class="resource-list-body">
+                <p class="resource-list-title">Game Developer: Design Articles</p>
+                <p class="resource-list-desc">Practical articles on game design, scope, and polish for when you want to go further.</p>
+              </div>
+              <span class="resource-list-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M7 17L17 7M17 7H8M17 7V16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="resource-section">
+          <div class="resource-section-header">
+            <h2 class="resource-section-title">Glossary: key game dev terms</h2>
+            <p class="resource-section-sub">Quick definitions you'll see throughout the course.</p>
+          </div>
+          <div class="glossary-grid" id="glossaryGrid">
+            <div class="glossary-item"><p class="glossary-term">Unity Editor</p><p class="glossary-def">The visual tool where you arrange scenes, edit components, and press Play to test your game.</p></div>
+            <div class="glossary-item"><p class="glossary-term">Scene</p><p class="glossary-def">One level or screen in Unity. It contains all the GameObjects for that part of your game.</p></div>
+            <div class="glossary-item"><p class="glossary-term">GameObject</p><p class="glossary-def">An object in a scene. On its own it does nothing — you add components to give it behaviour.</p></div>
+            <div class="glossary-item"><p class="glossary-term">Component</p><p class="glossary-def">A reusable piece of functionality attached to a GameObject, such as SpriteRenderer, Rigidbody2D, or your own C# script.</p></div>
+            <div class="glossary-item"><p class="glossary-term">Prefab</p><p class="glossary-def">A saved GameObject template. Change the Prefab and every instance in your scenes updates.</p></div>
+            <div class="glossary-item"><p class="glossary-term">Rigidbody2D</p><p class="glossary-def">The component that lets Unity move an object with 2D physics forces, gravity, and damping.</p></div>
+            <div class="glossary-item"><p class="glossary-term">Collider2D</p><p class="glossary-def">An invisible shape that defines where a 2D object collides with the world.</p></div>
+            <div class="glossary-item"><p class="glossary-term">Delta time</p><p class="glossary-def"><code>Time.deltaTime</code> is the seconds since the last frame. Use it for visual updates so speed is consistent across devices.</p></div>
+            <div class="glossary-item"><p class="glossary-term">FixedUpdate</p><p class="glossary-def">The Unity method for physics code. It runs on a fixed timestep, so forces behave predictably.</p></div>
+            <div class="glossary-item"><p class="glossary-term">Input System</p><p class="glossary-def">Unity's package for reading keyboard, touch, and controller input through a consistent API.</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameDev Launchpad &middot; A 15-lesson Unity 6 + C# beginner course. Build your first game one lesson at a time.</p>
+      <p class="site-footer-sub">Progress is saved in your browser on this device.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
